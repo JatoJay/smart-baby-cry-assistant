@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 75, 85, 99;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(135deg, #FFF0F3 0%, #E8F4FC 50%, #E8F8ED 100%);
+  min-height: 100vh;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+@layer components {
+  .baby-card {
+    @apply bg-white/90 backdrop-blur-sm border-2 border-white/50 shadow-lg;
+  }
+
+  .baby-button {
+    @apply bg-gradient-to-r from-primary to-primary-light shadow-lg transition-all duration-300;
+  }
+
+  .baby-button:hover {
+    @apply -translate-y-0.5 shadow-xl;
+  }
+
+  .record-button {
+    @apply bg-gradient-to-r from-secondary to-secondary-light shadow-lg;
+  }
+
+  .record-button.recording {
+    @apply from-pink-500 to-pink-400;
+  }
+
+  .glass-effect {
+    @apply bg-white/70 backdrop-blur-sm border border-white/50;
+  }
+}
+
+.vite-logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}

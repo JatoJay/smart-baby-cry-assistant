@@ -1,5 +1,3 @@
-'use client';
-
 import { translations, Language } from '@/lib/translations';
 
 type View = 'home' | 'history';
@@ -14,34 +12,36 @@ export default function Navigation({ language, currentView, onViewChange }: Navi
   const t = translations[language];
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 shadow-lg">
-      <div className="flex justify-around items-center h-16 max-w-md mx-auto">
+    <nav className="fixed bottom-0 left-0 right-0 glass-effect border-t border-white/30 shadow-lg safe-area-bottom">
+      <div className="flex justify-around items-center h-16 sm:h-20 max-w-4xl mx-auto px-2 sm:px-4">
         <button
           onClick={() => onViewChange('home')}
-          className={`flex flex-col items-center gap-1 px-6 py-2 rounded-lg transition-colors ${
+          className={`flex flex-col items-center gap-0.5 sm:gap-1 px-4 sm:px-8 py-2 sm:py-3 rounded-xl sm:rounded-2xl transition-all ${
             currentView === 'home'
-              ? 'text-primary'
-              : 'text-gray-500 hover:text-gray-700'
+              ? 'bg-gradient-to-r from-[#7C9EE5] to-[#A8C5F7] text-white shadow-lg scale-105'
+              : 'text-gray-500 hover:text-gray-700 hover:bg-white/50'
           }`}
         >
-          <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />
-          </svg>
-          <span className="text-xs font-medium">{t.home}</span>
+          <span className="text-xl sm:text-2xl">{currentView === 'home' ? '🏠' : '🏡'}</span>
+          <span className="text-[10px] sm:text-xs font-semibold">{t.home}</span>
         </button>
+
+        <div className="flex flex-col items-center -mt-6 sm:-mt-8">
+          <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-gradient-to-br from-[#F5A3B5] to-[#FFD1DC] flex items-center justify-center shadow-lg border-3 sm:border-4 border-white">
+            <span className="text-2xl sm:text-3xl">👶</span>
+          </div>
+        </div>
 
         <button
           onClick={() => onViewChange('history')}
-          className={`flex flex-col items-center gap-1 px-6 py-2 rounded-lg transition-colors ${
+          className={`flex flex-col items-center gap-0.5 sm:gap-1 px-4 sm:px-8 py-2 sm:py-3 rounded-xl sm:rounded-2xl transition-all ${
             currentView === 'history'
-              ? 'text-primary'
-              : 'text-gray-500 hover:text-gray-700'
+              ? 'bg-gradient-to-r from-[#7C9EE5] to-[#A8C5F7] text-white shadow-lg scale-105'
+              : 'text-gray-500 hover:text-gray-700 hover:bg-white/50'
           }`}
         >
-          <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z" />
-          </svg>
-          <span className="text-xs font-medium">{t.history}</span>
+          <span className="text-xl sm:text-2xl">{currentView === 'history' ? '📋' : '📝'}</span>
+          <span className="text-[10px] sm:text-xs font-semibold">{t.history}</span>
         </button>
       </div>
     </nav>
