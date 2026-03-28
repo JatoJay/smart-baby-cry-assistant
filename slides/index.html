@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Baby Cry Assistant - Hackathon Presentation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#7C9EE5',
+            'primary-light': '#A8C5F7',
+            'primary-dark': '#5B7FC7',
+            secondary: '#F5A3B5',
+            'secondary-light': '#FFD1DC',
+            'accent-yellow': '#FFE5A0',
+            'accent-green': '#B8E6C8',
+            'accent-purple': '#D4B8E8',
+            'calm-blue': '#E8F4FC',
+            'calm-green': '#E8F8ED',
+            'calm-pink': '#FFF0F3',
+            'calm-yellow': '#FFF9E6',
+          },
+          fontFamily: {
+            'nunito': ['Nunito', 'sans-serif'],
+          },
+          animation: {
+            'float': 'float 3s ease-in-out infinite',
+            'pulse-soft': 'pulse-soft 2s ease-in-out infinite',
+            'bounce-soft': 'bounce-soft 1.5s ease-in-out infinite',
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes pulse-soft {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.05); opacity: 0.9; }
+    }
+    @keyframes bounce-soft {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+    }
+
+    .slide {
+      display: none;
+      min-height: 100vh;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #7C9EE5, #F5A3B5);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .baby-gradient {
+      background: linear-gradient(135deg, #FFF0F3 0%, #E8F4FC 50%, #E8F8ED 100%);
+    }
+
+    .progress-bar {
+      transition: width 0.3s ease;
+    }
+  </style>
+</head>
+<body class="baby-gradient">
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-50 glass-card border-b border-white/30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="text-2xl">👶</span>
+        <span class="font-bold text-gray-700">Smart Baby Cry Assistant</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <span class="text-sm text-gray-500">Slide <span id="currentSlide">1</span> / <span id="totalSlides">12</span></span>
+        <div class="flex gap-2">
+          <button onclick="prevSlide()" class="p-2 rounded-full bg-primary/20 hover:bg-primary/30 transition-colors">
+            <svg class="w-5 h-5 text-primary-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+            </svg>
+          </button>
+          <button onclick="nextSlide()" class="p-2 rounded-full bg-primary/20 hover:bg-primary/30 transition-colors">
+            <svg class="w-5 h-5 text-primary-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="h-1 bg-gray-200">
+      <div id="progressBar" class="progress-bar h-full bg-gradient-to-r from-primary to-secondary" style="width: 8.33%"></div>
+    </div>
+  </nav>
+
+  <!-- Slide 1: Title -->
+  <section class="slide active flex-col items-center justify-center pt-20 px-4" data-slide="1">
+    <div class="absolute top-20 left-10 w-32 h-32 rounded-full bg-secondary-light/40 blur-3xl"></div>
+    <div class="absolute bottom-20 right-10 w-40 h-40 rounded-full bg-primary-light/40 blur-3xl"></div>
+    <div class="absolute top-1/3 right-1/4 w-24 h-24 rounded-full bg-accent-green/40 blur-2xl"></div>
+
+    <div class="text-center relative z-10">
+      <div class="inline-flex items-center justify-center w-32 h-32 bg-gradient-to-br from-secondary-light to-secondary rounded-full shadow-2xl mb-8 animate-pulse-soft">
+        <span class="text-7xl">👶</span>
+      </div>
+      <h1 class="text-5xl md:text-7xl font-extrabold gradient-text mb-4">Smart Baby Cry Assistant</h1>
+      <p class="text-2xl md:text-3xl text-gray-600 mb-8">AI-Powered Support for Parents in Rwanda</p>
+      <div class="flex items-center justify-center gap-4 flex-wrap">
+        <span class="px-4 py-2 rounded-full bg-primary/20 text-primary-dark font-semibold flex items-center gap-2">
+          <span>🇬🇧</span> English
+        </span>
+        <span class="px-4 py-2 rounded-full bg-accent-green/30 text-green-700 font-semibold flex items-center gap-2">
+          <span>🇷🇼</span> Kinyarwanda
+        </span>
+      </div>
+      <div class="mt-12 flex items-center justify-center gap-2 text-gray-400 animate-bounce-soft">
+        <span>Press</span>
+        <kbd class="px-2 py-1 bg-white rounded shadow text-sm">→</kbd>
+        <span>or swipe to continue</span>
+      </div>
+    </div>
+
+    <div class="absolute bottom-10 left-10 animate-float text-4xl">🍼</div>
+    <div class="absolute bottom-20 right-20 animate-bounce-soft text-3xl" style="animation-delay: 0.5s">✨</div>
+    <div class="absolute top-32 left-1/4 animate-float text-2xl" style="animation-delay: 1s">⭐</div>
+  </section>
+
+  <!-- Slide 2: The Problem -->
+  <section class="slide flex-col items-center justify-center pt-20 px-4" data-slide="2">
+    <div class="absolute top-20 right-10 w-32 h-32 rounded-full bg-secondary/30 blur-3xl"></div>
+    <div class="absolute bottom-40 left-20 w-28 h-28 rounded-full bg-accent-yellow/40 blur-2xl"></div>
+
+    <div class="max-w-4xl mx-auto text-center relative z-10">
+      <span class="text-6xl mb-6 block">😰</span>
+      <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-12">The Problem</h2>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="glass-card rounded-2xl p-6 text-left hover:scale-105 transition-transform">
+          <span class="text-3xl mb-3 block">😕</span>
+          <h3 class="font-bold text-xl text-gray-800 mb-2">Understanding Cries</h3>
+          <p class="text-gray-600">New parents often struggle to understand why their baby is crying</p>
+        </div>
+        <div class="glass-card rounded-2xl p-6 text-left hover:scale-105 transition-transform">
+          <span class="text-3xl mb-3 block">🏥</span>
+          <h3 class="font-bold text-xl text-gray-800 mb-2">Limited Access</h3>
+          <p class="text-gray-600">Limited access to pediatric guidance in rural Rwanda</p>
+        </div>
+        <div class="glass-card rounded-2xl p-6 text-left hover:scale-105 transition-transform">
+          <span class="text-3xl mb-3 block">🌍</span>
+          <h3 class="font-bold text-xl text-gray-800 mb-2">Language Barriers</h3>
+          <p class="text-gray-600">Existing parenting apps lack Kinyarwanda support</p>
+        </div>
+        <div class="glass-card rounded-2xl p-6 text-left hover:scale-105 transition-transform">
+          <span class="text-3xl mb-3 block">💔</span>
+          <h3 class="font-bold text-xl text-gray-800 mb-2">Parental Stress</h3>
+          <p class="text-gray-600">Stress and anxiety from not knowing how to respond</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 3: Our Solution -->
+  <section class="slide flex-col items-center justify-center pt-20 px-4" data-slide="3">
+    <div class="absolute top-32 left-10 w-36 h-36 rounded-full bg-accent-green/40 blur-3xl"></div>
+    <div class="absolute bottom-20 right-10 w-32 h-32 rounded-full bg-primary-light/40 blur-3xl"></div>
+
+    <div class="max-w-4xl mx-auto text-center relative z-10">
+      <span class="text-6xl mb-6 block">💡</span>
+      <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-6">Our Solution</h2>
+      <p class="text-xl text-gray-600 mb-12">An AI-powered mobile web app that helps parents understand their baby</p>
+
+      <div class="glass-card rounded-3xl p-8 md:p-12">
+        <div class="grid md:grid-cols-2 gap-8">
+          <div class="flex items-start gap-4 text-left">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-secondary to-secondary-light flex items-center justify-center text-white text-xl shrink-0">🎤</div>
+            <div>
+              <h3 class="font-bold text-lg text-gray-800">Record Cry Audio</h3>
+              <p class="text-gray-600">5-10 seconds of baby's cry</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4 text-left">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-primary-light flex items-center justify-center text-white text-xl shrink-0">🧠</div>
+            <div>
+              <h3 class="font-bold text-lg text-gray-800">ML Classification</h3>
+              <p class="text-gray-600">YAMNet analyzes cry patterns</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4 text-left">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-accent-green to-green-400 flex items-center justify-center text-white text-xl shrink-0">✨</div>
+            <div>
+              <h3 class="font-bold text-lg text-gray-800">AI-Powered Advice</h3>
+              <p class="text-gray-600">Culturally relevant guidance</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4 text-left">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-accent-purple to-purple-400 flex items-center justify-center text-white text-xl shrink-0">🌍</div>
+            <div>
+              <h3 class="font-bold text-lg text-gray-800">Bilingual Support</h3>
+              <p class="text-gray-600">English & Kinyarwanda</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 4: How It Works -->
+  <section class="slide flex-col items-center justify-center pt-20 px-4" data-slide="4">
+    <div class="absolute top-20 right-20 w-28 h-28 rounded-full bg-secondary-light/40 blur-2xl"></div>
+    <div class="absolute bottom-32 left-10 w-36 h-36 rounded-full bg-accent-yellow/30 blur-3xl"></div>
+
+    <div class="max-w-5xl mx-auto text-center relative z-10">
+      <span class="text-6xl mb-6 block">⚙️</span>
+      <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-12">How It Works</h2>
+
+      <div class="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8">
+        <div class="glass-card rounded-2xl p-6 w-full md:w-56 hover:scale-105 transition-transform">
+          <div class="w-16 h-16 rounded-full bg-gradient-to-br from-secondary to-secondary-light flex items-center justify-center text-white text-2xl font-bold mx-auto mb-4">1</div>
+          <span class="text-4xl block mb-3">🎤</span>
+          <h3 class="font-bold text-lg text-gray-800">Record</h3>
+          <p class="text-sm text-gray-600">Tap to capture baby's cry</p>
+        </div>
+
+        <div class="hidden md:block text-4xl text-primary">→</div>
+        <div class="md:hidden text-4xl text-primary">↓</div>
+
+        <div class="glass-card rounded-2xl p-6 w-full md:w-56 hover:scale-105 transition-transform">
+          <div class="w-16 h-16 rounded-full bg-gradient-to-br from-primary to-primary-light flex items-center justify-center text-white text-2xl font-bold mx-auto mb-4">2</div>
+          <span class="text-4xl block mb-3">🧠</span>
+          <h3 class="font-bold text-lg text-gray-800">Analyze</h3>
+          <p class="text-sm text-gray-600">YAMNet ML classifies audio</p>
+        </div>
+
+        <div class="hidden md:block text-4xl text-primary">→</div>
+        <div class="md:hidden text-4xl text-primary">↓</div>
+
+        <div class="glass-card rounded-2xl p-6 w-full md:w-56 hover:scale-105 transition-transform">
+          <div class="w-16 h-16 rounded-full bg-gradient-to-br from-accent-green to-green-400 flex items-center justify-center text-white text-2xl font-bold mx-auto mb-4">3</div>
+          <span class="text-4xl block mb-3">💬</span>
+          <h3 class="font-bold text-lg text-gray-800">Advise</h3>
+          <p class="text-sm text-gray-600">Gemini AI generates guidance</p>
+        </div>
+
+        <div class="hidden md:block text-4xl text-primary">→</div>
+        <div class="md:hidden text-4xl text-primary">↓</div>
+
+        <div class="glass-card rounded-2xl p-6 w-full md:w-56 hover:scale-105 transition-transform">
+          <div class="w-16 h-16 rounded-full bg-gradient-to-br from-accent-purple to-purple-400 flex items-center justify-center text-white text-2xl font-bold mx-auto mb-4">4</div>
+          <span class="text-4xl block mb-3">📊</span>
+          <h3 class="font-bold text-lg text-gray-800">Track</h3>
+          <p class="text-sm text-gray-600">Save history for patterns</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 5: Cry Types -->
+  <section class="slide flex-col items-center justify-center pt-20 px-4" data-slide="5">
+    <div class="absolute top-32 left-20 w-32 h-32 rounded-full bg-primary-light/40 blur-3xl"></div>
+    <div class="absolute bottom-20 right-10 w-28 h-28 rounded-full bg-accent-green/40 blur-2xl"></div>
+
+    <div class="max-w-4xl mx-auto text-center relative z-10">
+      <span class="text-6xl mb-6 block">👂</span>
+      <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-12">Cry Types Detected</h2>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="glass-card rounded-2xl p-8 text-left hover:scale-105 transition-transform border-l-4 border-secondary">
+          <div class="flex items-center gap-4 mb-4">
+            <span class="text-5xl">🍼</span>
+            <h3 class="font-bold text-2xl text-gray-800">Hunger</h3>
+          </div>
+          <p class="text-gray-600 text-lg">Baby needs feeding - rhythmic, repetitive cry that intensifies</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-8 text-left hover:scale-105 transition-transform border-l-4 border-red-400">
+          <div class="flex items-center gap-4 mb-4">
+            <span class="text-5xl">😢</span>
+            <h3 class="font-bold text-2xl text-gray-800">Pain</h3>
+          </div>
+          <p class="text-gray-600 text-lg">Discomfort or illness - sudden, high-pitched, intense crying</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-8 text-left hover:scale-105 transition-transform border-l-4 border-accent-yellow">
+          <div class="flex items-center gap-4 mb-4">
+            <span class="text-5xl">😣</span>
+            <h3 class="font-bold text-2xl text-gray-800">Discomfort</h3>
+          </div>
+          <p class="text-gray-600 text-lg">Diaper, temperature, position - whiny, fussy sounds</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-8 text-left hover:scale-105 transition-transform border-l-4 border-primary">
+          <div class="flex items-center gap-4 mb-4">
+            <span class="text-5xl">😴</span>
+            <h3 class="font-bold text-2xl text-gray-800">Sleepy</h3>
+          </div>
+          <p class="text-gray-600 text-lg">Tired and needs rest - breathy, yawning cries</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 6: Technology Stack -->
+  <section class="slide flex-col items-center justify-center pt-20 px-4" data-slide="6">
+    <div class="absolute top-20 left-10 w-36 h-36 rounded-full bg-accent-purple/30 blur-3xl"></div>
+    <div class="absolute bottom-32 right-20 w-32 h-32 rounded-full bg-primary-light/40 blur-3xl"></div>
+
+    <div class="max-w-5xl mx-auto text-center relative z-10">
+      <span class="text-6xl mb-6 block">🛠️</span>
+      <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-12">Technology Stack</h2>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="glass-card rounded-2xl p-6 hover:scale-105 transition-transform">
+          <div class="text-4xl mb-4">⚛️</div>
+          <h3 class="font-bold text-xl text-gray-800 mb-2">Frontend</h3>
+          <div class="space-y-2 text-gray-600">
+            <p>React + Vite</p>
+            <p>TailwindCSS</p>
+            <p>TypeScript</p>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 hover:scale-105 transition-transform">
+          <div class="text-4xl mb-4">🧠</div>
+          <h3 class="font-bold text-xl text-gray-800 mb-2">ML Model</h3>
+          <div class="space-y-2 text-gray-600">
+            <p>TensorFlow.js</p>
+            <p>YAMNet</p>
+            <p>Browser-based inference</p>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 hover:scale-105 transition-transform">
+          <div class="text-4xl mb-4">✨</div>
+          <h3 class="font-bold text-xl text-gray-800 mb-2">AI Advice</h3>
+          <div class="space-y-2 text-gray-600">
+            <p>Google Gemini API</p>
+            <p>Bilingual generation</p>
+            <p>Cultural context</p>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 hover:scale-105 transition-transform">
+          <div class="text-4xl mb-4">☁️</div>
+          <h3 class="font-bold text-xl text-gray-800 mb-2">Backend</h3>
+          <div class="space-y-2 text-gray-600">
+            <p>Express.js</p>
+            <p>Cloud Run</p>
+            <p>Auto-scaling</p>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 hover:scale-105 transition-transform">
+          <div class="text-4xl mb-4">🔥</div>
+          <h3 class="font-bold text-xl text-gray-800 mb-2">Database</h3>
+          <div class="space-y-2 text-gray-600">
+            <p>Firebase Firestore</p>
+            <p>Real-time sync</p>
+            <p>Offline support</p>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 hover:scale-105 transition-transform">
+          <div class="text-4xl mb-4">📦</div>
+          <h3 class="font-bold text-xl text-gray-800 mb-2">Storage</h3>
+          <div class="space-y-2 text-gray-600">
+            <p>Firebase Storage</p>
+            <p>Audio files</p>
+            <p>CDN delivery</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 7: Key Features -->
+  <section class="slide flex-col items-center justify-center pt-20 px-4" data-slide="7">
+    <div class="absolute top-20 right-10 w-32 h-32 rounded-full bg-secondary-light/40 blur-3xl"></div>
+    <div class="absolute bottom-20 left-20 w-36 h-36 rounded-full bg-accent-green/30 blur-3xl"></div>
+
+    <div class="max-w-4xl mx-auto text-center relative z-10">
+      <span class="text-6xl mb-6 block">🌟</span>
+      <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-12">Key Features</h2>
+
+      <div class="grid md:grid-cols-3 gap-4">
+        <div class="glass-card rounded-xl p-5 hover:scale-105 transition-transform">
+          <span class="text-3xl block mb-2">📱</span>
+          <h3 class="font-bold text-gray-800">Mobile-First</h3>
+          <p class="text-sm text-gray-600">Responsive design</p>
+        </div>
+        <div class="glass-card rounded-xl p-5 hover:scale-105 transition-transform">
+          <span class="text-3xl block mb-2">📡</span>
+          <h3 class="font-bold text-gray-800">Offline Ready</h3>
+          <p class="text-sm text-gray-600">PWA capable</p>
+        </div>
+        <div class="glass-card rounded-xl p-5 hover:scale-105 transition-transform">
+          <span class="text-3xl block mb-2">⚡</span>
+          <h3 class="font-bold text-gray-800">Real-time</h3>
+          <p class="text-sm text-gray-600">Instant analysis</p>
+        </div>
+        <div class="glass-card rounded-xl p-5 hover:scale-105 transition-transform">
+          <span class="text-3xl block mb-2">🌍</span>
+          <h3 class="font-bold text-gray-800">Bilingual</h3>
+          <p class="text-sm text-gray-600">EN / Kinyarwanda</p>
+        </div>
+        <div class="glass-card rounded-xl p-5 hover:scale-105 transition-transform">
+          <span class="text-3xl block mb-2">📋</span>
+          <h3 class="font-bold text-gray-800">History</h3>
+          <p class="text-sm text-gray-600">Track patterns</p>
+        </div>
+        <div class="glass-card rounded-xl p-5 hover:scale-105 transition-transform">
+          <span class="text-3xl block mb-2">🎨</span>
+          <h3 class="font-bold text-gray-800">Baby-Friendly UI</h3>
+          <p class="text-sm text-gray-600">Calm, soothing design</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 8: Demo -->
+  <section class="slide flex-col items-center justify-center pt-20 px-4" data-slide="8">
+    <div class="absolute top-32 left-10 w-40 h-40 rounded-full bg-primary-light/40 blur-3xl"></div>
+    <div class="absolute bottom-20 right-20 w-32 h-32 rounded-full bg-secondary-light/40 blur-3xl"></div>
+
+    <div class="max-w-4xl mx-auto text-center relative z-10">
+      <span class="text-6xl mb-6 block animate-pulse-soft">🎬</span>
+      <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-8">Live Demo</h2>
+
+      <div class="glass-card rounded-3xl p-8 md:p-12 mb-8">
+        <div class="mb-8">
+          <div class="inline-flex items-center justify-center w-24 h-24 bg-gradient-to-br from-secondary to-secondary-light rounded-full shadow-xl mb-6 animate-bounce-soft">
+            <span class="text-5xl">👶</span>
+          </div>
+          <p class="text-xl text-gray-600 mb-6">Try the app live!</p>
+        </div>
+
+        <a href="https://baby-cry-assistant-25390365712.us-central1.run.app"
+           target="_blank"
+           class="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-primary to-primary-dark text-white rounded-2xl font-bold text-xl hover:scale-105 transition-transform shadow-lg">
+          <span>🚀</span>
+          Open App
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+          </svg>
+        </a>
+      </div>
+
+      <p class="text-gray-500">
+        <span class="font-mono bg-gray-100 px-3 py-1 rounded">baby-cry-assistant-25390365712.us-central1.run.app</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- Slide 9: Impact -->
+  <section class="slide flex-col items-center justify-center pt-20 px-4" data-slide="9">
+    <div class="absolute top-20 right-10 w-36 h-36 rounded-full bg-accent-green/40 blur-3xl"></div>
+    <div class="absolute bottom-32 left-20 w-28 h-28 rounded-full bg-accent-yellow/30 blur-2xl"></div>
+
+    <div class="max-w-4xl mx-auto text-center relative z-10">
+      <span class="text-6xl mb-6 block">📈</span>
+      <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-12">Impact & Scalability</h2>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="glass-card rounded-2xl p-8 text-left">
+          <div class="text-5xl font-bold gradient-text mb-2">400K+</div>
+          <p class="text-xl text-gray-600">Births per year in Rwanda</p>
+          <p class="text-gray-500 mt-2">Potential users who could benefit</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-8 text-left">
+          <div class="text-5xl font-bold gradient-text mb-2">Auto</div>
+          <p class="text-xl text-gray-600">Cloud Run scales to demand</p>
+          <p class="text-gray-500 mt-2">Pay only for what you use</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-8 text-left">
+          <div class="text-5xl font-bold gradient-text mb-2">3+</div>
+          <p class="text-xl text-gray-600">Languages extensible</p>
+          <p class="text-gray-500 mt-2">Easy to add Swahili, French</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-8 text-left">
+          <div class="text-5xl font-bold gradient-text mb-2">$0</div>
+          <p class="text-xl text-gray-600">Browser-based ML</p>
+          <p class="text-gray-500 mt-2">Reduces server inference costs</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 10: Roadmap -->
+  <section class="slide flex-col items-center justify-center pt-20 px-4" data-slide="10">
+    <div class="absolute top-32 left-10 w-32 h-32 rounded-full bg-accent-purple/40 blur-3xl"></div>
+    <div class="absolute bottom-20 right-20 w-36 h-36 rounded-full bg-primary-light/30 blur-3xl"></div>
+
+    <div class="max-w-4xl mx-auto text-center relative z-10">
+      <span class="text-6xl mb-6 block">🗺️</span>
+      <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-12">Future Roadmap</h2>
+
+      <div class="space-y-4">
+        <div class="glass-card rounded-xl p-6 flex items-center gap-4 hover:scale-102 transition-transform">
+          <div class="w-12 h-12 rounded-full bg-gradient-to-br from-secondary to-secondary-light flex items-center justify-center text-white font-bold shrink-0">1</div>
+          <div class="text-left">
+            <h3 class="font-bold text-lg text-gray-800">Fine-tune ML Model</h3>
+            <p class="text-gray-600">Train with real labeled baby cry data for better accuracy</p>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-xl p-6 flex items-center gap-4 hover:scale-102 transition-transform">
+          <div class="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-primary-light flex items-center justify-center text-white font-bold shrink-0">2</div>
+          <div class="text-left">
+            <h3 class="font-bold text-lg text-gray-800">Add More Cry Categories</h3>
+            <p class="text-gray-600">Detect colic, overstimulation, and more specific needs</p>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-xl p-6 flex items-center gap-4 hover:scale-102 transition-transform">
+          <div class="w-12 h-12 rounded-full bg-gradient-to-br from-accent-green to-green-400 flex items-center justify-center text-white font-bold shrink-0">3</div>
+          <div class="text-left">
+            <h3 class="font-bold text-lg text-gray-800">Health Clinic Integration</h3>
+            <p class="text-gray-600">Connect with local healthcare providers for referrals</p>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-xl p-6 flex items-center gap-4 hover:scale-102 transition-transform">
+          <div class="w-12 h-12 rounded-full bg-gradient-to-br from-accent-purple to-purple-400 flex items-center justify-center text-white font-bold shrink-0">4</div>
+          <div class="text-left">
+            <h3 class="font-bold text-lg text-gray-800">SMS/USSD Fallback</h3>
+            <p class="text-gray-600">Support feature phones for broader accessibility</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 11: Built With -->
+  <section class="slide flex-col items-center justify-center pt-20 px-4" data-slide="11">
+    <div class="absolute top-20 left-20 w-28 h-28 rounded-full bg-secondary-light/40 blur-2xl"></div>
+    <div class="absolute bottom-32 right-10 w-36 h-36 rounded-full bg-accent-green/30 blur-3xl"></div>
+
+    <div class="max-w-4xl mx-auto text-center relative z-10">
+      <span class="text-6xl mb-6 block">🏗️</span>
+      <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-12">Built with Google Cloud</h2>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12">
+        <div class="glass-card rounded-2xl p-6 hover:scale-105 transition-transform">
+          <div class="text-4xl mb-3">☁️</div>
+          <h3 class="font-bold text-gray-800">Cloud Run</h3>
+        </div>
+        <div class="glass-card rounded-2xl p-6 hover:scale-105 transition-transform">
+          <div class="text-4xl mb-3">🔥</div>
+          <h3 class="font-bold text-gray-800">Firebase</h3>
+        </div>
+        <div class="glass-card rounded-2xl p-6 hover:scale-105 transition-transform">
+          <div class="text-4xl mb-3">✨</div>
+          <h3 class="font-bold text-gray-800">Gemini AI</h3>
+        </div>
+        <div class="glass-card rounded-2xl p-6 hover:scale-105 transition-transform">
+          <div class="text-4xl mb-3">🧠</div>
+          <h3 class="font-bold text-gray-800">TensorFlow.js</h3>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-8">
+        <h3 class="font-bold text-xl text-gray-800 mb-4">Source Code</h3>
+        <a href="https://github.com/JatoJay/smart-baby-cry-assistant"
+           target="_blank"
+           class="inline-flex items-center gap-2 text-primary-dark hover:text-primary font-mono">
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+            <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/>
+          </svg>
+          github.com/JatoJay/smart-baby-cry-assistant
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 12: Thank You -->
+  <section class="slide flex-col items-center justify-center pt-20 px-4" data-slide="12">
+    <div class="absolute top-20 left-10 w-40 h-40 rounded-full bg-secondary-light/40 blur-3xl"></div>
+    <div class="absolute top-40 right-20 w-32 h-32 rounded-full bg-primary-light/40 blur-3xl"></div>
+    <div class="absolute bottom-32 left-1/3 w-28 h-28 rounded-full bg-accent-green/40 blur-2xl"></div>
+
+    <div class="text-center relative z-10">
+      <div class="inline-flex items-center justify-center w-32 h-32 bg-gradient-to-br from-secondary-light to-secondary rounded-full shadow-2xl mb-8 animate-float">
+        <span class="text-7xl">🙏</span>
+      </div>
+
+      <h2 class="text-5xl md:text-6xl font-bold gradient-text mb-6">Thank You!</h2>
+
+      <p class="text-2xl text-gray-600 mb-12 max-w-2xl mx-auto italic">
+        "Every cry tells a story — we help parents understand it"
+      </p>
+
+      <div class="glass-card rounded-3xl p-8 inline-block">
+        <h3 class="font-bold text-xl text-gray-800 mb-4">Questions?</h3>
+        <div class="flex flex-col md:flex-row items-center justify-center gap-4">
+          <a href="https://baby-cry-assistant-25390365712.us-central1.run.app"
+             target="_blank"
+             class="px-6 py-3 bg-gradient-to-r from-primary to-primary-dark text-white rounded-xl font-semibold hover:scale-105 transition-transform flex items-center gap-2">
+            <span>🚀</span> Try the App
+          </a>
+          <a href="https://github.com/JatoJay/smart-baby-cry-assistant"
+             target="_blank"
+             class="px-6 py-3 bg-gray-800 text-white rounded-xl font-semibold hover:scale-105 transition-transform flex items-center gap-2">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/>
+            </svg>
+            View Code
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="absolute bottom-10 left-10 animate-float text-4xl">👶</div>
+    <div class="absolute bottom-20 right-10 animate-bounce-soft text-3xl" style="animation-delay: 0.3s">✨</div>
+    <div class="absolute top-40 left-20 animate-float text-2xl" style="animation-delay: 0.7s">🍼</div>
+    <div class="absolute bottom-40 right-1/4 animate-bounce-soft text-2xl" style="animation-delay: 1s">⭐</div>
+  </section>
+
+  <script>
+    let currentSlide = 1;
+    const totalSlides = 12;
+
+    document.getElementById('totalSlides').textContent = totalSlides;
+
+    function showSlide(n) {
+      const slides = document.querySelectorAll('.slide');
+
+      if (n > totalSlides) currentSlide = 1;
+      if (n < 1) currentSlide = totalSlides;
+
+      slides.forEach(slide => slide.classList.remove('active'));
+      slides[currentSlide - 1].classList.add('active');
+
+      document.getElementById('currentSlide').textContent = currentSlide;
+      document.getElementById('progressBar').style.width = `${(currentSlide / totalSlides) * 100}%`;
+    }
+
+    function nextSlide() {
+      currentSlide++;
+      showSlide(currentSlide);
+    }
+
+    function prevSlide() {
+      currentSlide--;
+      showSlide(currentSlide);
+    }
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevSlide();
+      }
+    });
+
+    // Touch/swipe navigation
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    document.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    });
+
+    document.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      handleSwipe();
+    });
+
+    function handleSwipe() {
+      const swipeThreshold = 50;
+      const diff = touchStartX - touchEndX;
+
+      if (Math.abs(diff) > swipeThreshold) {
+        if (diff > 0) {
+          nextSlide();
+        } else {
+          prevSlide();
+        }
+      }
+    }
+  </script>
+</body>
+</html>
